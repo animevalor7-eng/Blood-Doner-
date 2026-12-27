@@ -1,80 +1,74 @@
 # Blood Donor Finder (Blood-Doner-)
 
-**Android Application Development — Assignment 2**  
-A modern, minimal, editorial-inspired native Android application built with **Java** and **XML** to connect voluntary blood donors with patients in critical need.
+**Android Application Development — Assignments 1, 2 & 3**  
+A native Android application built with **Java** and **XML** featuring a warm cream (`#FAF5F0`) and deep blood-red (`#B51F2B`) editorial design system, full light/dark theme support, local authentication, **SQLite database integration**, **custom RecyclerView Adapters**, **Options/Context/Popup Menus**, **Tab Navigation (`TabLayout` + `ViewPager2`)**, and a **Navigation Drawer (`DrawerLayout` + `NavigationView`)**.
 
 ## Student Information
 - **Student Name:** Areesha Aftab
 - **Registration Number:** 24-ARID-891
 - **Class:** BSCS-5-C
 - **Course:** Android Application Development
-- **Assignment:** Assignment 2 – Complete UI & Navigation Implementation
 - **Project Name:** Blood Donor Finder
+- **Repository:** `https://github.com/animevalor7-eng/Blood-Doner-`
 
 ---
 
 ## 1. Project Introduction
-**Blood Donor Finder** addresses the difficulty of locating compatible blood donors during emergencies. Designed with a warm cream (`#FAF5F0`) and deep blood-red (`#B51F2B`) editorial visual system alongside a dedicated dark mode (`values-night`), the application demonstrates complete multi-screen navigation, input validation, local session management, and core Android layout techniques without requiring a remote backend for Assignment 2.
+**Blood Donor Finder** helps patients and attendants connect with registered voluntary blood donors quickly by blood group, city, and availability. Built incrementally across Assignments 1–3 on the same Android Studio project (`com.example.blooddoner`), it demonstrates modern Material 3 UI, local persistence, structured adapters, and standard Android navigation patterns.
 
 ---
 
-## 2. Implemented Features
-- **Welcome / Splash Screen:** Branded blood-drop emblem, serif title, concise tagline, quick highlight metrics, and *Get Started* button navigating to Login.
-- **User Login:** Email/username and password inputs, password visibility toggle, empty-field validation, local authentication against registered accounts and demo credentials (`areesha@blooddonor.app` / `Blood@123`).
-- **User Registration:** Full name, email, password, confirm password, **4×2 Blood Group selector (`GridLayout`)**, full validation (non-empty, email format, min 6-character password, password matching, blood group required), and local persistence via `SharedPreferences`.
-- **Forgot Password:** Email validation, simulated recovery link confirmation banner, and direct transition to Reset Password.
-- **Reset Password:** New password and confirm password validation, local credential update, confirmation banner, and return to Login.
-- **Main Dashboard:** Dynamic user greeting, notification alerts dialog, profile avatar button, emergency blood request hero card, 3-column donor statistics (`GridLayout`), urgent hospital request cards, and a 2-column Quick Services module grid (`Find Donors`, `Blood Requests`, `Become a Donor`, `Donation History`, `My Profile`).
-- **Dark Editorial Emergency Details Screen:** Always-dark emergency request view showing blood group, units required, hospital location, attendant contact, donor eligibility checklist, local donation pledge confirmation, and Android share intent (`ACTION_SEND`).
-- **Profile Screen:** Initials avatar, full name, email, blood group badge (with live *Change* dialog), city, donor status, live **Dark Editorial Theme** switch (`AppCompatDelegate.setDefaultNightMode`), and *Log Out* button clearing the back stack to Login.
+## 2. Assignment 2 Features (Preserved)
+- **Welcome / Splash Screen (`MainActivity`):** Editorial emblem, serif title, tagline, highlight strip, and *Get Started* button.
+- **Login Screen (`LoginActivity`):** Email/username & password fields, empty-field validation, password toggle, local authentication (`areesha@blooddonor.app` / `Blood@123`).
+- **Registration Screen (`RegisterActivity`):** Full name, email, password, confirm password, 4×2 blood group selector (`GridLayout`), full input validation, and local persistence.
+- **Forgot & Reset Password (`ForgotPasswordActivity`, `ResetPasswordActivity`):** Email validation, simulated recovery card, matching password validation, and credential update.
+- **Dark Editorial Emergency Details (`EmergencyDetailsActivity`):** Near-black emergency view with readiness checklist, pledge dialog, and share Intent.
+- **Profile Screen (`ProfileActivity`):** User info, editable blood group picker, live Light/Dark mode switch (`values-night/colors.xml`), and Logout clearing back stack.
 
 ---
 
-## 3. Technologies & Android Components Used
+## 3. Assignment 3 Features (New)
+- **Custom RecyclerView Adapters:** `DonorAdapter`, `BloodRequestAdapter`, and `HistoryAdapter` binding custom editorial card layouts (`item_donor.xml`, `item_blood_request.xml`, `item_history.xml`) with click handling and empty states.
+- **SQLite Data Integration (`BloodDonorDbHelper`):** `SQLiteOpenHelper` database (`blood_donor_finder.db`) with three relational-style tables (`donors`, `blood_requests`, `donation_history`), seeded initial records, and full CRUD (`insertDonor`, `getAllDonors`, `updateDonor`, `deleteDonor`, `getAllBloodRequests`, `deleteBloodRequest`, `getAllHistory`).
+- **Options Menu (`menu_dashboard_options.xml`):** Toolbar actions for `Home`, `Refresh` (reloads SQLite lists), `Notifications`, `Settings`, and `Logout`.
+- **Context Menu (`menu_donor_context.xml`):** Long-press any donor card for `View Details`, `Edit Donor`, and `Delete Donor` (real SQLite update/delete + instant stat refresh).
+- **Popup Menu (`menu_card_popup.xml`):** Three-dot button on every donor/request card offering `View Details`, `Edit`, `Delete`, and `Share`.
+- **Tab Navigation (`TabLayout` + `ViewPager2` + `DashboardPagerAdapter`):** Three live SQLite-backed tabs: **Donors**, **Blood Requests**, and **History**.
+- **Navigation Drawer (`DrawerLayout` + `NavigationView`):** Opened via hamburger icon, featuring a branded blood-red header (`nav_header_dashboard.xml`) showing user name, email, and blood group, plus `Home`, `Find Donors`, `Blood Requests`, `Become a Donor`, `Donation History`, `My Profile`, `Settings`, and `Logout`.
+
+---
+
+## 4. Technologies Used
 - **Language:** Java (JDK 11)
-- **UI Toolkit:** XML Layouts with Material Components for Android (`material:1.14.0`, `appcompat:1.8.0`, `constraintlayout:2.2.2`)
-- **Layouts Demonstrated:**
-  - `ConstraintLayout` (`activity_main.xml`, `activity_login.xml`, `activity_forgot_password.xml`, `activity_reset_password.xml`, `activity_emergency_details.xml`, Dashboard hero card & headers)
-  - `LinearLayout` (form containers, card internals, account information list, urgent request rows)
-  - `GridLayout` (`activity_register.xml` 4×2 blood group selector, `activity_dashboard.xml` 3-column statistics cards & 2-column 5-module services grid)
-- **Resources:** `values/colors.xml`, `values-night/colors.xml`, `values/strings.xml`, `values/themes.xml`, `values-night/themes.xml`, and custom vector/shape drawables in `res/drawable/`.
-- **Persistence & Navigation:** Explicit `Intent` navigation across 8 Activities, edge-to-edge inset handling, and local `SharedPreferences` via `SessionManager.java`.
-- **Build Configuration:** Gradle Kotlin DSL (`minSdk 28`, `targetSdk 37`, `compileSdk 37`, AGP `9.5.3`).
+- **UI Toolkit:** XML Layouts, Material Components (`material:1.14.0`), `ConstraintLayout`, `LinearLayout`, `GridLayout`, `CoordinatorLayout`, `DrawerLayout`, `TabLayout`, `ViewPager2`, `RecyclerView`
+- **Local Storage:** SQLite (`SQLiteOpenHelper`) & `SharedPreferences` (`SessionManager`)
+- **Resources:** `values/colors.xml`, `values-night/colors.xml`, `values/strings.xml`, `values/themes.xml`, `values-night/themes.xml`, `res/menu/`, and 30+ vector/shape drawables
+- **Build Setup:** Gradle Kotlin DSL (`minSdk 28`, `targetSdk 37`, `compileSdk 37`, AGP `9.5.3`)
 
 ---
 
-## 4. Application Screens
-| Screen | Activity | Layout File | Key Layout Used |
-| --- | --- | --- | --- |
-| Welcome / Splash | `MainActivity.java` | `activity_main.xml` | `ConstraintLayout` |
-| Login | `LoginActivity.java` | `activity_login.xml` | `ConstraintLayout` + `LinearLayout` |
-| Registration | `RegisterActivity.java` | `activity_register.xml` | `LinearLayout` + `GridLayout` |
-| Forgot Password | `ForgotPasswordActivity.java` | `activity_forgot_password.xml` | `ConstraintLayout` + `LinearLayout` |
-| Reset Password | `ResetPasswordActivity.java` | `activity_reset_password.xml` | `ConstraintLayout` + `LinearLayout` |
-| Main Dashboard | `DashboardActivity.java` | `activity_dashboard.xml` | `ConstraintLayout` + `LinearLayout` + `GridLayout` |
-| Emergency Details (Dark) | `EmergencyDetailsActivity.java` | `activity_emergency_details.xml` | `ConstraintLayout` + `LinearLayout` |
-| Profile & Settings | `ProfileActivity.java` | `activity_profile.xml` | `ConstraintLayout` + `LinearLayout` |
-
----
-
-## 5. Navigation Flow
+## 5. Application Navigation Flow
 ```text
 MainActivity (Welcome)
   └── LoginActivity
-        ├── RegisterActivity ──► LoginActivity (prefilled email)
+        ├── RegisterActivity ──► LoginActivity
         ├── ForgotPasswordActivity ──► ResetPasswordActivity ──► LoginActivity
-        └── DashboardActivity
-              ├── EmergencyDetailsActivity (via Hero card / Urgent cards / Blood Requests)
-              ├── Interactive dialogs (Notifications, Find Donors, Become a Donor, History)
-              └── ProfileActivity ──► Logout ──► LoginActivity (cleared back stack)
+        └── DashboardActivity (DrawerLayout + Toolbar Options Menu + Live SQLite Stats)
+              ├── NavigationView Drawer (Home / Find Donors / Requests / Become Donor / History / Profile / Settings / Logout)
+              ├── Emergency Request Hero Card ──► EmergencyDetailsActivity (Dark Editorial)
+              ├── TabLayout + ViewPager2
+              │     ├── Tab 1: DonorsFragment (DonorAdapter + ContextMenu + PopupMenu + FAB CRUD)
+              │     ├── Tab 2: RequestsFragment (BloodRequestAdapter + PopupMenu ──► EmergencyDetailsActivity)
+              │     └── Tab 3: HistoryFragment (HistoryAdapter + SQLite history)
+              └── ProfileActivity (Blood Group Edit + Dark Mode Toggle + Logout ──► LoginActivity)
 ```
 
 ---
 
 ## 6. How to Open and Run
-1. Clone or download this repository.
-2. Open **Android Studio** and select **Open** → choose the `BloodDoner` project folder.
-3. Wait for Gradle Sync to complete (requires JDK 11+ and Android SDK API 37).
-4. Select an Android emulator or physical device running **Android 9.0 (API 28)** or higher.
-5. Click **Run (`▶`)** to build and launch the app.
-6. Sign in using the demo account (**`areesha@blooddonor.app`** / **`Blood@123`**) or create a new account on the Registration screen.
+1. Clone `https://github.com/animevalor7-eng/Blood-Doner-.git`.
+2. Open the folder in **Android Studio** and sync Gradle (JDK 11+, Android SDK 37).
+3. Run on an emulator or device running **Android 9.0 (API 28)** or higher.
+4. Sign in with **`areesha@blooddonor.app`** / **`Blood@123`** (or register a new account).
+5. Use the **hamburger icon** for the Navigation Drawer, **tabs** to switch between Donors / Blood Requests / History, **`+` button** to insert a donor into SQLite, **long-press** a donor for the Context Menu, **three-dot icons** for Popup Menus, and **toolbar overflow** for the Options Menu.

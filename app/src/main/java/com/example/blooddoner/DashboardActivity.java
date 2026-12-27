@@ -2,105 +2,237 @@ package com.example.blooddoner;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.view.GravityCompat;
 import androidx.core.view.WindowCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.fragment.app.Fragment;
+import androidx.viewpager2.widget.ViewPager2;
 
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.navigation.NavigationView;
+import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.tabs.TabLayoutMediator;
 
 /**
- * Main Dashboard featuring emergency request hero card, statistics GridLayout,
- * urgent requests list, and all 5 dashboard modules.
+ * Integrated Dashboard featuring Navigation Drawer, Options Menu, TabLayout + ViewPager2,
+ * live SQLite statistics, Emergency hero card, and Donor/Request/History RecyclerView tabs.
  */
-public class DashboardActivity extends AppCompatActivity {
+public class DashboardActivity extends AppCompatActivity
+        implements NavigationView.OnNavigationItemSelectedListener {
 
     private SessionManager session;
-    private TextView tvGreeting;
+    private BloodDonorDbHelper dbHelper;
+    private DrawerLayout drawerLayout;
+    private NavigationView navigationView;
+    private ViewPager2 viewPager;
+    private TextView tvGreeting, tvStatDonors, tvStatRequests, tvStatHistory;
+    private FloatingActionButton fabAddDonor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         session = new SessionManager(this);
+        dbHelper = BloodDonorDbHelper.getInstance(this);
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_dashboard);
         SessionManager.applySystemBarInsets(findViewById(R.id.main));
 
-        tvGreeting = findViewById(R.id.tvDashGreeting);
-        updateGreeting();
+        drawerLayout = findViewById(R.id.drawerLayout);
+        navigationView = findViewById(R.id.navigationView);
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
 
-        FrameLayout btnNotifications = findViewById(R.id.btnNotifications);
+        toolbar.setNavigationOnClickListener(v ->
+                drawerLayout.openDrawer(GravityCompat.START));
+
+        navigationView.setNavigationItemSelectedListener(this);
+        updateDrawerHeader();
+
+        tvGreeting = findViewById(R.id.tvDashGreeting);
+        tvStatDonors = findViewById(R.id.tvStatDonors);
+        tvStatRequests = findViewById(R.id.tvStatRequests);
+        tvStatHistory = findViewById(R.id.tvStatHistory);
+        updateGreeting();
+        updateStatsFromDatabase();
+
         FrameLayout btnProfileIcon = findViewById(R.id.btnProfileIcon);
         ConstraintLayout cardEmergencyHero = findViewById(R.id.cardEmergencyHero);
-        MaterialButton btnViewEmergency = findViewById(R.id.btnViewEmergency);
-        TextView tvSeeAll = findViewById(R.id.tvSeeAllRequests);
-        MaterialCardView cardUrgentOne = findViewById(R.id.cardUrgentOne);
-        MaterialCardView cardUrgentTwo = findViewById(R.id.cardUrgentTwo);
-
-        MaterialCardView modFindDonors = findViewById(R.id.modFindDonors);
-        MaterialCardView modBloodRequests = findViewById(R.id.modBloodRequests);
-        MaterialCardView modBecomeDonor = findViewById(R.id.modBecomeDonor);
-        MaterialCardView modDonationHistory = findViewById(R.id.modDonationHistory);
-        MaterialCardView modMyProfile = findViewById(R.id.modMyProfile);
-
-        btnNotifications.setOnClickListener(v -> showNotificationsDialog());
         btnProfileIcon.setOnClickListener(v -> openProfile());
-        modMyProfile.setOnClickListener(v -> openProfile());
+        cardEmergencyHero.setOnClickListener(v -> openEmergencyDetails());
 
-        Runnable openPrimaryEmergency = () -> openEmergencyDetails(
-                "O−",
-                "Holy Family Hospital, Rawalpindi",
-                "2 Units",
-                "8 mins ago"
-        );
-        cardEmergencyHero.setOnClickListener(v -> openPrimaryEmergency.run());
-        btnViewEmergency.setOnClickListener(v -> openPrimaryEmergency.run());
-        tvSeeAll.setOnClickListener(v -> openPrimaryEmergency.run());
-        modBloodRequests.setOnClickListener(v -> openPrimaryEmergency.run());
+        // TabLayout + ViewPager2 (Donors / Blood Requests / History)
+        TabLayout tabLayout = findViewById(R.id.tabLayout);
+        viewPager = findViewById(R.id.viewPager);
+        fabAddDonor = findViewById(R.id.fabAddDonor);
 
-        cardUrgentOne.setOnClickListener(v -> openEmergencyDetails(
-                "B+",
-                "Benazir Bhutto Hospital, Rawalpindi",
-                "1 Unit",
-                "12 mins ago"
-        ));
-        cardUrgentTwo.setOnClickListener(v -> openEmergencyDetails(
-                "A−",
-                "PIMS Hospital, Islamabad",
-                "3 Units",
-                "28 mins ago"
-        ));
+        DashboardPagerAdapter pagerAdapter = new DashboardPagerAdapter(this);
+        viewPager.setAdapter(pagerAdapter);
+        viewPager.setOffscreenPageLimit(2);
 
-        modFindDonors.setOnClickListener(v -> showFindDonorsDialog());
-        modBecomeDonor.setOnClickListener(v -> showBecomeDonorDialog());
-        modDonationHistory.setOnClickListener(v -> showDonationHistoryDialog());
+        new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> {
+            if (position == DashboardPagerAdapter.TAB_DONORS) {
+                tab.setText("Donors");
+            } else if (position == DashboardPagerAdapter.TAB_REQUESTS) {
+                tab.setText("Blood Requests");
+            } else {
+                tab.setText("History");
+            }
+        }).attach();
+
+        viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                fabAddDonor.setVisibility(position == DashboardPagerAdapter.TAB_DONORS ? View.VISIBLE : View.GONE);
+            }
+        });
+
+        fabAddDonor.setOnClickListener(v -> openAddDonorDialog());
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         updateGreeting();
+        updateDrawerHeader();
+        updateStatsFromDatabase();
     }
 
     private void updateGreeting() {
         tvGreeting.setText(getString(R.string.greeting_format, session.getActiveFirstName()));
     }
 
+    private void updateDrawerHeader() {
+        View header = navigationView.getHeaderView(0);
+        if (header == null) return;
+        TextView tvName = header.findViewById(R.id.tvNavUserName);
+        TextView tvEmail = header.findViewById(R.id.tvNavUserEmail);
+        TextView tvBlood = header.findViewById(R.id.tvNavUserBlood);
+        tvName.setText(session.getActiveName());
+        tvEmail.setText(session.getActiveEmail());
+        tvBlood.setText("Blood Group: " + session.getActiveBloodGroup());
+    }
+
+    public void updateStatsFromDatabase() {
+        if (dbHelper == null || tvStatDonors == null) return;
+        tvStatDonors.setText(String.valueOf(dbHelper.getDonorCount()));
+        tvStatRequests.setText(String.valueOf(dbHelper.getRequestCount()));
+        tvStatHistory.setText(String.valueOf(dbHelper.getHistoryCount()));
+    }
+
+    private void refreshAllTabs() {
+        for (Fragment f : getSupportFragmentManager().getFragments()) {
+            if (f instanceof DonorsFragment) {
+                ((DonorsFragment) f).refreshData();
+            } else if (f instanceof RequestsFragment) {
+                ((RequestsFragment) f).refreshData();
+            } else if (f instanceof HistoryFragment) {
+                ((HistoryFragment) f).refreshData();
+            }
+        }
+        updateStatsFromDatabase();
+    }
+
+    private void openAddDonorDialog() {
+        viewPager.setCurrentItem(DashboardPagerAdapter.TAB_DONORS, true);
+        viewPager.post(() -> {
+            for (Fragment f : getSupportFragmentManager().getFragments()) {
+                if (f instanceof DonorsFragment) {
+                    ((DonorsFragment) f).showDonorFormDialog(null);
+                    return;
+                }
+            }
+        });
+    }
+
+    // ==================== OPTIONS MENU ====================
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_dashboard_options, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_home) {
+            viewPager.setCurrentItem(DashboardPagerAdapter.TAB_DONORS, true);
+            return true;
+        } else if (id == R.id.action_refresh) {
+            refreshAllTabs();
+            Toast.makeText(this, "Data refreshed from SQLite", Toast.LENGTH_SHORT).show();
+            return true;
+        } else if (id == R.id.action_notifications) {
+            showNotificationsDialog();
+            return true;
+        } else if (id == R.id.action_settings) {
+            openProfile();
+            return true;
+        } else if (id == R.id.action_logout) {
+            performLogout();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    // ==================== NAVIGATION DRAWER ====================
+
+    @Override
+    public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        drawerLayout.closeDrawer(GravityCompat.START);
+
+        if (id == R.id.nav_home || id == R.id.nav_find_donors) {
+            viewPager.setCurrentItem(DashboardPagerAdapter.TAB_DONORS, true);
+        } else if (id == R.id.nav_blood_requests) {
+            viewPager.setCurrentItem(DashboardPagerAdapter.TAB_REQUESTS, true);
+        } else if (id == R.id.nav_become_donor) {
+            openAddDonorDialog();
+        } else if (id == R.id.nav_donation_history) {
+            viewPager.setCurrentItem(DashboardPagerAdapter.TAB_HISTORY, true);
+        } else if (id == R.id.nav_profile || id == R.id.nav_settings) {
+            openProfile();
+        } else if (id == R.id.nav_logout) {
+            performLogout();
+        }
+        return true;
+    }
+
     private void openProfile() {
         startActivity(new Intent(DashboardActivity.this, ProfileActivity.class));
     }
 
-    private void openEmergencyDetails(String bloodGroup, String hospital, String units, String posted) {
+    private void openEmergencyDetails() {
         Intent intent = new Intent(DashboardActivity.this, EmergencyDetailsActivity.class);
-        intent.putExtra(EmergencyDetailsActivity.EXTRA_BLOOD_GROUP, bloodGroup);
-        intent.putExtra(EmergencyDetailsActivity.EXTRA_HOSPITAL, hospital);
-        intent.putExtra(EmergencyDetailsActivity.EXTRA_UNITS, units);
-        intent.putExtra(EmergencyDetailsActivity.EXTRA_POSTED, posted);
+        intent.putExtra(EmergencyDetailsActivity.EXTRA_BLOOD_GROUP, "O−");
+        intent.putExtra(EmergencyDetailsActivity.EXTRA_HOSPITAL, "Holy Family Hospital, Rawalpindi");
+        intent.putExtra(EmergencyDetailsActivity.EXTRA_UNITS, "2 Units");
+        intent.putExtra(EmergencyDetailsActivity.EXTRA_POSTED, "8 mins ago");
         startActivity(intent);
     }
 
@@ -108,54 +240,18 @@ public class DashboardActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle("Recent Blood Alerts")
                 .setMessage("• O− Critical — Holy Family Hospital (8 mins ago)\n\n"
-                        + "• B+ Urgent — Benazir Bhutto Hospital (12 mins ago)\n\n"
-                        + "• A− Needed — PIMS Hospital, Islamabad (28 mins ago)")
-                .setPositiveButton("View Critical Alert", (d, w) -> openEmergencyDetails(
-                        "O−", "Holy Family Hospital, Rawalpindi", "2 Units", "8 mins ago"))
+                        + "• B+ Urgent — Benazir Bhutto Hospital (14 mins ago)\n\n"
+                        + "• A− Urgent — PIMS Hospital, Islamabad (28 mins ago)")
+                .setPositiveButton("View Critical Alert", (d, w) -> openEmergencyDetails())
                 .setNegativeButton("Close", null)
                 .show();
     }
 
-    private void showFindDonorsDialog() {
-        final String[] bloodTypes = {"A+", "A−", "B+", "B−", "AB+", "AB−", "O+", "O−"};
-        new MaterialAlertDialogBuilder(this)
-                .setTitle("Find Donors by Blood Group")
-                .setItems(bloodTypes, (dialog, which) -> {
-                    String selected = bloodTypes[which];
-                    new MaterialAlertDialogBuilder(this)
-                            .setTitle(selected + " Donors Nearby (Demo)")
-                            .setMessage("• Hamza Malik — Rawalpindi (Available)\n"
-                                    + "• Sana Tariq — Islamabad (Available)\n"
-                                    + "• Bilal Ahmed — Rawalpindi (Available)\n\n"
-                                    + "Note: Full MySQL donor directory will connect in the next milestone.")
-                            .setPositiveButton("OK", null)
-                            .show();
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
-    }
-
-    private void showBecomeDonorDialog() {
-        new MaterialAlertDialogBuilder(this)
-                .setTitle("Become a Volunteer Donor")
-                .setMessage("Your profile (" + session.getActiveName()
-                        + ", Blood Group: " + session.getActiveBloodGroup()
-                        + ") is marked available to donate.\n\n"
-                        + "Update your blood group anytime from My Profile.")
-                .setPositiveButton("Open Profile", (d, w) -> openProfile())
-                .setNegativeButton("Done", (d, w) ->
-                        Toast.makeText(this, "Thank you for volunteering!", Toast.LENGTH_SHORT).show())
-                .show();
-    }
-
-    private void showDonationHistoryDialog() {
-        new MaterialAlertDialogBuilder(this)
-                .setTitle("Donation History")
-                .setMessage("Sample Records for " + session.getActiveFirstName() + ":\n\n"
-                        + "• 14 Sep 2026 — Holy Family Hospital (" + session.getActiveBloodGroup() + ", 1 Unit)\n"
-                        + "• 02 May 2026 — Shifa International (" + session.getActiveBloodGroup() + ", 1 Unit)\n\n"
-                        + "Total impact: Up to 6 lives helped.")
-                .setPositiveButton("Close", null)
-                .show();
+    private void performLogout() {
+        session.logout();
+        Toast.makeText(this, R.string.msg_logout_success, Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(DashboardActivity.this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
     }
 }

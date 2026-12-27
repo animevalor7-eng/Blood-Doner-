@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/ctx_view_donor"
+        android:title="View Details" />
+
+    <item
+        android:id="@+id/ctx_edit_donor"
+        android:title="Edit Donor" />
+
+    <item
+        android:id="@+id/ctx_delete_donor"
+        android:title="Delete Donor" />
+
+</menu>
