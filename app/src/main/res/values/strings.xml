@@ -1,3 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Blood Doner</string>
+    <string name="app_name">Blood Donor Finder</string>
+    <string name="brand_eyebrow">BLOOD DONOR FINDER</string>
+    <string name="welcome_badge">VOLUNTARY DONOR NETWORK</string>
+    <string name="welcome_title">Blood Donor\nFinder</string>
+    <string name="welcome_tagline">Connecting willing donors with patients in critical moments — quickly, safely, and locally.</string>
+    <string name="welcome_stat_donors">142+</string>
+    <string name="welcome_stat_donors_label">Donors</string>
+    <string name="welcome_stat_cities">18</string>
+    <string name="welcome_stat_cities_label">Cities</string>
+    <string name="welcome_stat_access">24/7</string>
+    <string name="welcome_stat_access_label">Access</string>
+    <string name="btn_get_started">Get Started</string>
+    <string name="welcome_footer">A single donation can help save up to three lives.</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Sign in to discover compatible donors or respond to urgent requests.</string>
+    <string name="label_email_or_username">Email or Username</string>
+    <string name="label_email">Email Address</string>
+    <string name="label_full_name">Full Name</string>
+    <string name="label_password">Password</string>
+    <string name="label_confirm_password">Confirm Password</string>
+    <string name="label_new_password">New Password</string>
+    <string name="label_confirm_new_password">Confirm New Password</string>
+    <string name="btn_login">Sign In</string>
+    <string name="link_forgot_password">Forgot Password?</string>
+    <string name="prompt_no_account">New to Blood Donor Finder?</string>
+    <string name="link_register">Create Account</string>
+    <string name="demo_credentials_hint">Demo account: areesha@blooddonor.app  /  Blood@123</string>
+
+    <!-- Register -->
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Join our donor community and help save lives in your city.</string>
+    <string name="label_select_blood_group">Select Your Blood Group</string>
+    <string name="btn_register">Create Account</string>
+    <string name="prompt_have_account">Already have an account?</string>
+    <string name="link_sign_in">Sign In</string>
+    <string name="msg_register_success">Account created successfully. Please sign in.</string>
+
+    <!-- Forgot Password -->
+    <string name="forgot_title">Forgot Password?</string>
+    <string name="forgot_subtitle">Enter your registered email address and we will simulate sending a recovery link.</string>
+    <string name="btn_send_recovery">Submit Request</string>
+    <string name="btn_proceed_reset">Proceed to Reset Password</string>
+    <string name="msg_recovery_sent_title">Recovery Link Sent</string>
+    <string name="msg_recovery_sent_body">A password reset verification link has been sent to %1$s.</string>
+    <string name="link_back_to_login">Back to Sign In</string>
+
+    <!-- Reset Password -->
+    <string name="reset_title">Reset Password</string>
+    <string name="reset_subtitle">Create a strong new password for your Blood Donor Finder account.</string>
+    <string name="btn_reset_password">Update Password</string>
+    <string name="msg_reset_success_title">Password Updated</string>
+    <string name="msg_reset_success_body">Your password has been reset successfully. You can now sign in with your new password.</string>
+
+    <!-- Dashboard -->
+    <string name="greeting_format">Hello, %1$s</string>
+    <string name="dashboard_emergency_label">EMERGENCY REQUEST</string>
+    <string name="dashboard_emergency_title">O− Blood Needed</string>
+    <string name="dashboard_emergency_hospital">Holy Family Hospital, Rawalpindi</string>
+    <string name="dashboard_emergency_meta">2 Units  •  2.4 km away  •  Critical</string>
+    <string name="btn_view_details">View Request Details</string>
+    <string name="stat_donors_value">142</string>
+    <string name="stat_donors_label">Active Donors</string>
+    <string name="stat_urgent_value">8</string>
+    <string name="stat_urgent_label">Urgent Needs</string>
+    <string name="stat_lives_value">316</string>
+    <string name="stat_lives_label">Lives Helped</string>
+    <string name="section_urgent_requests">Urgent Requests</string>
+    <string name="section_see_all">View Details</string>
+    <string name="urgent_one_group">B+</string>
+    <string name="urgent_one_title">Benazir Bhutto Hospital</string>
+    <string name="urgent_one_meta">1 Unit • Rawalpindi • 12m ago</string>
+    <string name="urgent_two_group">A−</string>
+    <string name="urgent_two_title">PIMS Hospital</string>
+    <string name="urgent_two_meta">3 Units • Islamabad • 28m ago</string>
+    <string name="section_modules">Quick Services</string>
+    <string name="module_find_donors">Find Donors</string>
+    <string name="module_find_donors_sub">Search by blood type</string>
+    <string name="module_blood_requests">Blood Requests</string>
+    <string name="module_blood_requests_sub">Active urgent calls</string>
+    <string name="module_become_donor">Become a Donor</string>
+    <string name="module_become_donor_sub">Pledge availability</string>
+    <string name="module_donation_history">Donation History</string>
+    <string name="module_donation_history_sub">Track past donations</string>
+    <string name="module_my_profile">My Profile</string>
+    <string name="module_my_profile_sub">Manage blood group, contact details, theme &amp; account</string>
+
+    <!-- Emergency Request Details (Dark Editorial Screen) -->
+    <string name="emergency_eyebrow">CRITICAL BLOOD ALERT</string>
+    <string name="emergency_units_label">UNITS REQUIRED</string>
+    <string name="emergency_location_label">HOSPITAL &amp; LOCATION</string>
+    <string name="emergency_contact_label">ATTENDANT CONTACT</string>
+    <string name="emergency_contact_sample">+92 300 555 0194  •  Verified Request</string>
+    <string name="emergency_posted_label">POSTED</string>
+    <string name="emergency_eligibility_title">Donor Readiness Checklist</string>
+    <string name="emergency_eligibility_body">• Aged 18–60 years and weighing at least 50 kg\n• At least 90 days since your last whole-blood donation\n• Feeling healthy and hydrated with no active fever or infection</string>
+    <string name="btn_pledge_donate">I Can Donate Now</string>
+    <string name="btn_share_request">Share Emergency Alert</string>
+    <string name="msg_pledge_recorded">Thank you! Your response has been recorded locally for this request.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">My Profile</string>
+    <string name="profile_available">Available to Donate</string>
+    <string name="profile_info_section">Account Information</string>
+    <string name="profile_label_name">Full Name</string>
+    <string name="profile_label_email">Email Address</string>
+    <string name="profile_label_blood_group">Blood Group</string>
+    <string name="profile_label_city">City</string>
+    <string name="profile_city_default">Rawalpindi / Islamabad</string>
+    <string name="profile_label_status">Donor Status</string>
+    <string name="profile_status_value">Verified Volunteer (Demo)</string>
+    <string name="profile_action_change">Change</string>
+    <string name="profile_theme_title">Dark Editorial Theme</string>
+    <string name="profile_theme_sub">Switch between light cream and dark mode</string>
+    <string name="btn_logout">Log Out</string>
+    <string name="profile_not_set">Not Selected</string>
+
+    <!-- Validation & Error Messages -->
+    <string name="err_empty_field">This field is required</string>
+    <string name="err_invalid_email">Enter a valid email address</string>
+    <string name="err_password_short">Password must be at least 6 characters</string>
+    <string name="err_password_mismatch">Passwords do not match</string>
+    <string name="err_blood_group_required">Please select your blood group</string>
+    <string name="err_invalid_credentials">Invalid email/username or password. Try demo credentials or register.</string>
+    <string name="msg_login_success">Welcome back, %1$s!</string>
+    <string name="msg_logout_success">You have been logged out.</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_logo">Blood Donor Finder logo</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_profile">Open profile</string>
+    <string name="cd_module_icon">Module icon</string>
 </resources>

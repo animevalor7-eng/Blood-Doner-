@@ -1,5 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Primary Brand Colors (Light Editorial Theme) -->
+    <color name="brand_red">#B51F2B</color>
+    <color name="brand_red_dark">#8C1620</color>
+    <color name="brand_red_soft">#F7E4E6</color>
+    <color name="brand_red_border">#E5B8BC</color>
+    <color name="on_brand_red">#FFFFFF</color>
+
+    <!-- Cream & Surface Palette -->
+    <color name="bg_cream">#FAF5F0</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_surface_alt">#F3ECE3</color>
+    <color name="bg_input">#FFFDFB</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#1F1819</color>
+    <color name="text_secondary">#665859</color>
+    <color name="text_hint">#948687</color>
+
+    <!-- Borders & Dividers -->
+    <color name="border_subtle">#E4D9CE</color>
+    <color name="divider_soft">#EAE1D8</color>
+
+    <!-- Status & Semantic -->
+    <color name="status_success_bg">#E6F4EA</color>
+    <color name="status_success_text">#1B5E20</color>
+    <color name="status_warning_bg">#FDF1E2</color>
+    <color name="status_warning_text">#9C4221</color>
+    <color name="status_urgent_badge">#D93845</color>
+
+    <!-- Fixed Dark Editorial Screen (Emergency Details) -->
+    <color name="dark_screen_bg">#110D0E</color>
+    <color name="dark_screen_surface">#1D1718</color>
+    <color name="dark_screen_surface_alt">#282022</color>
+    <color name="dark_screen_border">#3A2F31</color>
+    <color name="dark_screen_text">#F7F0E9</color>
+    <color name="dark_screen_text_secondary">#BFAFAD</color>
+    <color name="dark_screen_red">#E04753</color>
+    <color name="dark_screen_red_soft">#3B161A</color>
+
+    <!-- Base -->
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
 </resources>

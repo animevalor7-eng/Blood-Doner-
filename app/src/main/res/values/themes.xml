@@ -1,9 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.BloodDoner" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/brand_red</item>
+        <item name="colorOnPrimary">@color/on_brand_red</item>
+        <item name="colorPrimaryContainer">@color/brand_red_soft</item>
+        <item name="colorOnPrimaryContainer">@color/brand_red_dark</item>
+        <item name="colorSecondary">@color/text_primary</item>
+        <item name="colorOnSecondary">@color/bg_cream</item>
+        <item name="android:windowBackground">@color/bg_cream</item>
+        <item name="colorSurface">@color/bg_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/bg_cream</item>
+        <item name="android:statusBarColor">@color/transparent</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
     </style>
 
     <style name="Theme.BloodDoner" parent="Base.Theme.BloodDoner" />
+
+    <!-- Editorial Typography Styles -->
+    <style name="Text.BloodDonor.Eyebrow" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.14</item>
+        <item name="android:textColor">@color/brand_red</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="Text.BloodDonor.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">serif</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:lineSpacingMultiplier">1.08</item>
+    </style>
+
+    <style name="Text.BloodDonor.Heading" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">serif</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="Text.BloodDonor.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">serif</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="Text.BloodDonor.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:lineSpacingMultiplier">1.28</item>
+    </style>
+
+    <!-- Primary Rounded Blood-Red Button -->
+    <style name="Widget.BloodDonor.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:layout_height">54dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="backgroundTint">@color/brand_red</item>
+        <item name="android:textColor">@color/on_brand_red</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Outlined Rounded Secondary Button -->
+    <style name="Widget.BloodDonor.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_height">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/brand_red</item>
+        <item name="strokeColor">@color/brand_red</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Outlined Rounded Input Field -->
+    <style name="Widget.BloodDonor.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxBackgroundColor">@color/bg_input</item>
+        <item name="boxStrokeColor">@color/brand_red</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.8dp</item>
+        <item name="hintTextColor">@color/brand_red</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+    </style>
+
+    <!-- Rounded Editorial Card -->
+    <style name="Widget.BloodDonor.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/bg_surface</item>
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/border_subtle</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
 </resources>
